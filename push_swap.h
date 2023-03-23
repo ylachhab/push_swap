@@ -6,7 +6,7 @@
 /*   By: ylachhab <ylachhab@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 15:28:18 by ylachhab          #+#    #+#             */
-/*   Updated: 2023/03/23 11:10:37 by ylachhab         ###   ########.fr       */
+/*   Updated: 2023/03/23 15:06:42 by ylachhab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,5 +36,7 @@ void	ft_swap_stack(t_stack **stack, char *s);
 void	ft_rotate_stack(t_stack **stack, char *s);
 void	ft_push_stack(t_stack **stack1, t_stack **stack2, char *s);
 void	ft_reverse_stack(t_stack **stack, char *s);
+void	sort_tree_arg(t_stack **stack_a);
+void	sort_two_arg(t_stack **stack_a);
 
 #endif

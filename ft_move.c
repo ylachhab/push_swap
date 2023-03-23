@@ -6,7 +6,7 @@
 /*   By: ylachhab <ylachhab@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/05 01:27:16 by ylachhab          #+#    #+#             */
-/*   Updated: 2023/03/23 11:01:03 by ylachhab         ###   ########.fr       */
+/*   Updated: 2023/03/23 18:06:49 by ylachhab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,17 +43,14 @@ void	ft_push_stack(t_stack **stack1, t_stack **stack2, char *s)
 	t_stack	*tmp;
 
 	tmp = *stack1;
-	if (!*stack1 || !*stack2)
+	if (!*stack1 && !*stack2)
 		return ;
-	if ((*stack1)->next != NULL)
-	{
-		tmp = (*stack1)->next;
-		(*stack1)->next = *stack2;
-		*stack2 = *stack1;
-		*stack1 = tmp;
-		if (s)
-			ft_printf("%s\n", s);
-	}
+	tmp = (*stack1)->next;
+	(*stack1)->next = *stack2;
+	*stack2 = *stack1;
+	*stack1 = tmp;
+	if (s)
+		ft_printf("%s\n", s);
 }
 
 void	ft_swap_stack(t_stack **stack, char *s)
