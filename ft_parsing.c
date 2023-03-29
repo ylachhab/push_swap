@@ -6,7 +6,7 @@
 /*   By: ylachhab <ylachhab@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/03 18:29:49 by ylachhab          #+#    #+#             */
-/*   Updated: 2023/03/05 01:22:38 by ylachhab         ###   ########.fr       */
+/*   Updated: 2023/03/29 12:18:13 by ylachhab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,10 +32,11 @@ void	free_stack(t_stack *stack)
 	t_stack	*tmp;
 
 	tmp = stack;
-	while (tmp->next != NULL)
+	while (stack->next != NULL)
 	{
-		tmp = tmp->next;
-		free (tmp);
+		tmp = stack->next;
+		free (stack);
+		stack = tmp;
 	}
 	free (stack);
 }

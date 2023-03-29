@@ -6,7 +6,7 @@
 #    By: ylachhab <ylachhab@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/01/31 09:24:19 by ylachhab          #+#    #+#              #
-#    Updated: 2023/03/23 11:09:55 by ylachhab         ###   ########.fr        #
+#    Updated: 2023/03/29 16:10:23 by ylachhab         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,7 +23,12 @@ RM = rm -f
 SRC  = 	push_swap.c \
 		ft_parsing.c \
 		ft_func_utils.c \
+		func_utils.c \
+		ft_func_utils_2.c \
 		ft_move.c \
+		ft_sort.c \
+		ft_sort_100.c \
+		ft_sort_500.c \
 
 # SRC_B =
 
