@@ -2,7 +2,7 @@
 
 while [ 1 ]
 do
-	numbers=$(seq -9999 9999 | sort -R | head -n 500 | paste -sd" " -)
+	numbers=$(seq -9999 9999 | sort -R | head -n 100 | paste -sd" " -)
 	# echo $numbers
 	output=$(./push_swap $numbers | wc -l)
 	# echo "------------------"
