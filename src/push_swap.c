@@ -6,7 +6,7 @@
 /*   By: ylachhab <ylachhab@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/02 15:27:49 by ylachhab          #+#    #+#             */
-/*   Updated: 2023/03/31 17:32:48 by ylachhab         ###   ########.fr       */
+/*   Updated: 2023/04/01 10:32:04 by ylachhab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,6 @@ int	ft_index_of_nbr(t_stack *stack, int index)
 	return (i);
 }
 
-
 void	ft_chunk(t_stack **stack_a, t_stack **stack_b)
 {
 	int	size;
@@ -76,18 +75,12 @@ void	ft_chunk(t_stack **stack_a, t_stack **stack_b)
 		sort_under_500(stack_a, stack_b);
 }
 
-void	l()
-{
-	system("leaks push_swap");
-}
-
 int	main(int ac, char **av)
 {
 	t_stack	*stack_a;
 	char	**str;
 	t_stack	*stack_b;
 
-	// atexit(l);
 	stack_b = NULL;
 	if (ac > 1)
 	{

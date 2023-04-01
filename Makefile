@@ -6,13 +6,13 @@
 #    By: ylachhab <ylachhab@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2023/01/31 09:24:19 by ylachhab          #+#    #+#              #
-#    Updated: 2023/03/31 16:48:08 by ylachhab         ###   ########.fr        #
+#    Updated: 2023/04/01 13:14:22 by ylachhab         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
 NAME = push_swap
 
-NAME_B = push_swap_bonus
+NAME_B = checker
 
 FLAGS  = -Wall -Wextra -Werror
 
@@ -39,27 +39,22 @@ SRC_B = bonus/main.c \
 		bonus/ft_func_utils_bonus.c \
 		bonus/ft_func_utils_2_bonus.c \
 		bonus/ft_func_utils_3_bonus.c \
-		gnl/get_next_line.c \
-		gnl/get_next_line_utils.c
 
 OBJS = $(SRC:.c=.o)
 
 OBJB = $(SRC_B:.c=.o)
 
-all:  printf $(NAME)
+all:  printf gnl $(NAME)
 
-bonus : all $(NAME_B)
+bonus : all  $(NAME_B)
 
 printf :
 	make -C printf all
 
-# libft :
-# 	make -C libft all
+gnl :
+	make -C gnl all
 
 src/%.o : src/%.c src/push_swap.h
-	$(CC) $(FLAGS) -c $< -o $@
-
-gnl/%.o : gnl/%.c gnl/get_next_line.h
 	$(CC) $(FLAGS) -c $< -o $@
 
 bonus/%.o : bonus/%.c bonus/push_swap_bonus.h
@@ -68,17 +63,20 @@ bonus/%.o : bonus/%.c bonus/push_swap_bonus.h
 $(NAME) : $(OBJS)
 	$(CC) $(FLAGS) $(OBJS) printf/libftprintf.a -o $(NAME)
 
-$(NAME_B) : $(OBJB) printf/libftprintf.a
-	$(CC) $(FLAGS) $(OBJB) printf/libftprintf.a  -o $(NAME_B)
+$(NAME_B) : $(OBJB) printf/libftprintf.a gnl/libftgnl.a
+	$(CC) $(FLAGS) $(OBJB) printf/libftprintf.a gnl/libftgnl.a -o $(NAME_B)
 
 
 clean:
 	$(RM) $(OBJS) $(OBJB)
 	make -C printf clean
+	make -C gnl clean
 
 fclean: clean
 	$(RM) $(NAME) $(NAME_B)
 	make -C printf fclean
+	make -C gnl fclean
 
 re: fclean all
-.PHONY: printf $(NAME)
+
+.PHONY: printf gnl

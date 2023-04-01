@@ -6,7 +6,7 @@
 /*   By: ylachhab <ylachhab@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/03/31 10:49:41 by ylachhab          #+#    #+#             */
-/*   Updated: 2023/03/31 17:24:39 by ylachhab         ###   ########.fr       */
+/*   Updated: 2023/04/01 10:38:51 by ylachhab         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,11 +34,10 @@ int	ft_atoi(const char *str)
 	{
 			result += str[i] - 48;
 			result *= 10;
-		if ((result > 2147483647 && sign > 0) || (result > 2147483648 && sign < 0))
+		if ((result > 2147483647 && sign > 0) || result > 2147483648)
 			ft_error("Error\n");
 			i++;
 	}
-
 	return (result * sign);
 }
 
